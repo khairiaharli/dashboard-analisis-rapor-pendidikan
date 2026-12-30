@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualisasi Analisis Rapor Pendidikan 2026 - SMPIT Sabilul Haq</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+
+        /* Smooth transitions for Bento cards */
+        .bento-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 1rem;
+            box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.04), 0 1px 2px -1px rgba(15, 23, 42, 0.04);
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
+        }
+
+        .bento-card:hover {
+            box-shadow: 0 10px 15px -3px rgba(15, 23, 42, 0.06), 0 4px 6px -4px rgba(15, 23, 42, 0.04);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Print / PDF Styling */
+        @media print {
+            @page {
+                size: A4 landscape;
+                margin: 10mm;
+            }
+            body {
+                background-color: #ffffff !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .tab-panel {
+                display: block !important;
+                opacity: 1 !important;
+                page-break-before: always;
+                margin-bottom: 24px;
+            }
+            #tab-ringkasan {
+                page-break-before: auto;
+            }
+            .print-section-title {
+                display: block !important;
+            }
+            .bento-card {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+                break-inside: avoid;
+            }
+            canvas {
+                max-width: 100% !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-emerald-100 selection:text-emerald-900">
+
+    <!-- Main Wrapper -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- 1. HEADER PROFESIONAL -->
+        <header class="bento-card p-5 sm:p-6 mb-6 bg-gradient-to-r from-slate-900 via-teal-950 to-emerald-950 text-white border-none">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                <div class="flex items-start gap-4">
+                    <!-- Logo / Icon Emblem -->
+                    <div class="hidden sm:flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-300">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 mb-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                            Perencanaan Berbasis Data (PBD)
+                        </div>
+                        <h1 class="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-white">
+                            Visualisasi Analisis Rapor Pendidikan 2026
+                        </h1>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+                            <span class="font-medium text-emerald-200">SMPIT Sabilul Haq Kota Solok</span>
+                            <span>•</span>
+                            <span>NPSN: 70051071</span>
+                            <span>•</span>
+                            <span>Pembaruan Data: 1 November 2026</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Action Button -->
+                <div class="flex items-center gap-3 no-print">
+                    <button onclick="handlePrint()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition-colors shadow-sm cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                        </svg>
+                        Cetak / Simpan PDF
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigasi Tab Interaktif -->
+            <nav class="mt-6 pt-4 border-t border-white/10 flex flex-wrap gap-2 no-print" aria-label="Navigasi Dashboard">
+                <button data-tab="tab-ringkasan" class="tab-btn active px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-white text-slate-900 shadow-sm cursor-pointer">
+                    1. Ringkasan & Tren
+                </button>
+                <button data-tab="tab-hasil" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium transition-all text-slate-200 hover:bg-white/10 cursor-pointer">
+                    2. Hasil Belajar (A.1–A.3 & D.19)
+                </button>
+                <button data-tab="tab-iklim" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium transition-all text-slate-200 hover:bg-white/10 cursor-pointer">
+                    3. Pembelajaran, Iklim & Sarpras (D & E)
+                </button>
+                <button data-tab="tab-pbd" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium transition-all text-slate-200 hover:bg-white/10 cursor-pointer">
+                    4. Akar Masalah PBD & Usulan ARKAS
+                </button>
+            </nav>
+        </header>
+
+        <!-- 2. RINGKASAN 4 KPI BENTO CARDS (Selalu terlihat di atas) -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+            <!-- KPI 1: A.1 Literasi -->
+            <div class="bento-card p-5 border-t-4 border-t-emerald-500 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">A.1 Literasi</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Baik</span>
+                    </div>
+                    <div class="flex items-baseline gap-2">
+                        <span class="text-3xl font-extrabold text-slate-900">100%</span>
+                        <span class="text-xs font-medium text-slate-500">Mencapai Min.</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mt-1">
+                        Rerata <strong class="text-slate-900">90,00</strong> <span class="text-xs text-slate-500">(-0,39 dari 2025)</span>
+                    </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg w-full">
+                        <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                        Peringkat Atas 1–20% Nasional & Kota
+                    </span>
+                </div>
+            </div>
+
+            <!-- KPI 2: A.2 Numerasi -->
+            <div class="bento-card p-5 border-t-4 border-t-amber-500 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">A.2 Numerasi</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">Sedang</span>
+                    </div>
+                    <div class="flex items-baseline gap-2">
+                        <span class="text-3xl font-extrabold text-slate-900">68,42%</span>
+                        <span class="text-xs font-semibold text-rose-600">-29,08% ipsatif</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mt-1">
+                        Rerata <strong class="text-slate-900">66,70</strong> <span class="text-xs text-rose-600">(-11,69)</span>
+                    </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-800 bg-teal-50 px-2.5 py-1 rounded-lg w-full">
+                        <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                        Rerata Peringkat Atas 1–20% Nasional (AN-TKA)
+                    </span>
+                </div>
+            </div>
+
+            <!-- KPI 3: A.3 Karakter -->
+            <div class="bento-card p-5 border-t-4 border-t-rose-500 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">A.3 Karakter</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-800">Kurang</span>
+                    </div>
+                    <div class="flex items-baseline gap-2">
+                        <span class="text-3xl font-extrabold text-slate-900">50,30</span>
+                        <span class="text-xs font-medium text-slate-500">Instrumen Baru</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mt-1">
+                        Peringkat Bawah <span class="text-xs text-slate-500">(81–100% Nas/Kota)</span>
+                    </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg w-full">
+                        <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                        Keimanan & Ketakwaan BAIK (52,61)
+                    </span>
+                </div>
+            </div>
+
+            <!-- KPI 4: D.4 Iklim Keamanan -->
+            <div class="bento-card p-5 border-t-4 border-t-teal-500 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">D.4 Iklim Keamanan</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Baik</span>
+                    </div>
+                    <div class="flex items-baseline gap-2">
+                        <span class="text-3xl font-extrabold text-slate-900">73,60</span>
+                        <span class="text-xs font-semibold text-emerald-600">+2,00 dari 2025</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mt-1">
+                        Aman Fisik & Seksual <strong class="text-emerald-700">100%</strong>
+                    </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg w-full">
+                        <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                        Peringkat Atas 1–20% Nasional & Kota
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 1: RINGKASAN & TREN 2025 VS 2026                      -->
+        <!-- ========================================================= -->
+        <section id="tab-ringkasan" class="tab-panel space-y-6">
+            <h2 class="print-section-title hidden text-lg font-bold text-slate-800 border-b-2 border-emerald-600 pb-1 mb-4">1. Ringkasan & Tren Perbandingan 2025 vs 2026</h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Grouped Horizontal Bar Chart (12 Indikator Utama) -->
+                <div class="bento-card p-5 sm:p-6 lg:col-span-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                        <div>
+                            <h2 class="text-base sm:text-lg font-bold text-slate-900">Perbandingan 12 Indikator Utama (2025 vs 2026)</h2>
+                            <p class="text-xs text-slate-500">Skala 0–100 • Catatan: A.3 Karakter & D.1 Kualitas Pembelajaran menggunakan instrumen baru di 2026</p>
+                        </div>
+                    </div>
+                    <div class="relative w-full h-[460px]">
+                        <canvas id="chartTrenUtama"></canvas>
+                    </div>
+                </div>
+
+                <!-- Right Column: Insight AN-TKA & Lonjakan Positif -->
+                <div class="lg:col-span-4 flex flex-col gap-6">
+                    <!-- Kartu Insight Konteks AN-TKA -->
+                    <div class="bento-card p-5 bg-gradient-to-br from-teal-50 to-emerald-50/50 border-teal-200">
+                        <div class="flex items-center gap-2.5 mb-3">
+                            <div class="p-2 rounded-lg bg-teal-600 text-white">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            </div>
+                            <h3 class="font-bold text-teal-950 text-sm sm:text-base">Konteks Kritis: Transisi AN-TKA</h3>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-3">
+                            Lonjakan kesulitan instrumen <strong>AN-TKA 2026</strong> menekan capaian persentase ketuntasan numerasi secara nasional. Secara ipsatif, ketuntasan sekolah tercatat turun dari 97,50% menjadi 68,42%.
+                        </p>
+                        <div class="bg-white/80 rounded-xl p-3 border border-teal-200/80 text-xs text-teal-950">
+                            <strong>Fakta Posisi Nasional:</strong> Skor rerata numerasi SMPIT Sabilul Haq (<strong>66,70</strong>) tetap mengungguli <strong>80% SMP se-Indonesia</strong> (Peringkat Atas 1–20% Nasional). Fokus pembenahan cukup diarahkan pada pemerataan 31,58% murid di bawah minimum.
+                        </div>
+                    </div>
+
+                    <!-- Kartu Sorotan Lonjakan Positif 2026 -->
+                    <div class="bento-card p-5 flex-1">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-bold text-slate-900 text-sm sm:text-base">Sorotan Lonjakan Positif 2026</h3>
+                            <span class="text-xs font-semibold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">Top 7 Naik</span>
+                        </div>
+                        <ul class="space-y-2.5 text-xs sm:text-sm">
+                            <li class="flex items-center justify-between gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100">
+                                <span class="text-slate-700 font-medium">D.4.8 Aman Kekerasan Seksual</span>
+                                <span class="shrink-0 font-bold text-emerald-700">100% <span class="text-[11px] bg-emerald-100 px-1.5 py-0.5 rounded">+36,36%</span></span>
+                            </li>
+                            <li class="flex items-center justify-between gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100">
+                                <span class="text-slate-700 font-medium">D.4.3 Pemahaman Perundungan</span>
+                                <span class="shrink-0 font-bold text-emerald-700">87,79 <span class="text-[11px] bg-emerald-100 px-1.5 py-0.5 rounded">+29,98</span></span>
+                            </li>
+                            <li class="flex items-center justify-between gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100">
+                                <span class="text-slate-700 font-medium">D.8.2 Komitmen Kebangsaan</span>
+                                <span class="shrink-0 font-bold text-emerald-700">80,54 <span class="text-[11px] bg-emerald-100 px-1.5 py-0.5 rounded">+17,88</span></span>
+                            </li>
+                            <li class="flex items-center justify-between gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100">
+                                <span class="text-slate-700 font-medium">E.5.5 Kebijakan Kesetaraan Gender</span>
+                                <span class="shrink-0 font-bold text-emerald-700">68,09 <span class="text-[11px] bg-emerald-100 px-1.5 py-0.5 rounded">+17,23</span></span>
+                            </li>
+                            <li class="flex items-center justify-between gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100">
+                                <span class="text-slate-700 font-medium">D.2.1 Belajar Pembelajaran</span>
+                                <span class="shrink-0 font-bold text-emerald-700">56,94 <span class="text-[11px] bg-emerald-100 px-1.5 py-0.5 rounded">+8,46</span></span>
+                            </li>
+                            <li class="flex items-center justify-between gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100">
+                                <span class="text-slate-700 font-medium">D.10.2 Layanan CIBI</span>
+                                <span class="shrink-0 font-bold text-emerald-700">55,14 <span class="text-[11px] bg-emerald-100 px-1.5 py-0.5 rounded">+8,36</span></span>
+                            </li>
+                            <li class="flex items-center justify-between gap-2 p-2 rounded-lg bg-slate-50 border border-slate-100">
+                                <span class="text-slate-700 font-medium">D.3.3 Dukungan Refleksi Guru</span>
+                                <span class="shrink-0 font-bold text-emerald-700">58,27 <span class="text-[11px] bg-emerald-100 px-1.5 py-0.5 rounded">+8,29</span></span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 2: BEDAH HASIL BELAJAR (A.1 - A.3 & D.19)             -->
+        <!-- ========================================================= -->
+        <section id="tab-hasil" class="tab-panel hidden space-y-6">
+            <h2 class="print-section-title hidden text-lg font-bold text-slate-800 border-b-2 border-emerald-600 pb-1 mb-4">2. Bedah Hasil Belajar: Literasi, Numerasi, Karakter & 7 Kebiasaan</h2>
+
+            <!-- Row 1: Stacked Bar Proporsi & Toggle Sub-Indikator -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Stacked Bar 100%: Proporsi Kompetensi Murid -->
+                <div class="bento-card p-5 sm:p-6 lg:col-span-5">
+                    <h3 class="text-base font-bold text-slate-900 mb-1">Proporsi Kompetensi Murid (2025 vs 2026)</h3>
+                    <p class="text-xs text-slate-500 mb-4">Sebaran persentase murid (100% Stacked) pada Literasi & Numerasi</p>
+                    <div class="relative w-full h-[300px]">
+                        <canvas id="chartProporsi"></canvas>
+                    </div>
+                    <div class="mt-4 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">
+                        <strong>Temuan:</strong> Literasi bertahan 100% di atas/mencapai minimum. Pada Numerasi 2026, terdapat <strong>31,58%</strong> murid (21,05% Di Bawah + 10,53% Jauh di Bawah) yang memerlukan intervensi remedial.
+                    </div>
+                </div>
+
+                <!-- Sub-Indikator Numerasi & Literasi dengan Toggle -->
+                <div class="bento-card p-5 sm:p-6 lg:col-span-7">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                        <div>
+                            <h3 class="text-base font-bold text-slate-900">Detail Sub-Indikator (2025 vs 2026)</h3>
+                            <p class="text-xs text-slate-500" id="subIndikatorDesc">Perbandingan Domain Konten Numerasi (A.2.1 – A.2.4)</p>
+                        </div>
+                        <div class="inline-flex rounded-xl bg-slate-100 p-1 no-print">
+                            <button onclick="switchSubChart('domain')" id="btn-sub-domain" class="sub-toggle-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-emerald-700 shadow-sm cursor-pointer">Domain Numerasi</button>
+                            <button onclick="switchSubChart('kognitif')" id="btn-sub-kognitif" class="sub-toggle-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 cursor-pointer">Level Kognitif</button>
+                            <button onclick="switchSubChart('literasi')" id="btn-sub-literasi" class="sub-toggle-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 cursor-pointer">Sub Literasi</button>
+                        </div>
+                    </div>
+                    <div class="relative w-full h-[300px]">
+                        <canvas id="chartSubIndikator"></canvas>
+                    </div>
+                    <div class="mt-4 p-3 rounded-xl bg-emerald-50/60 border border-emerald-200/70 text-xs text-slate-700" id="subIndikatorInsight">
+                        <strong>Insight Domain:</strong> Penurunan terdalam terjadi pada <strong>A.2.1 Bilangan (-16,13 poin)</strong> dan <strong>A.2.4 Data & Ketidakpastian (-12,38 poin)</strong>.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 2: Radar Karakter & Bar 7 Kebiasaan -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Radar Chart 8 Dimensi Karakter -->
+                <div class="bento-card p-5 sm:p-6 lg:col-span-7">
+                    <div class="flex items-center justify-between mb-3">
+                        <div>
+                            <h3 class="text-base font-bold text-slate-900">Radar 8 Dimensi Karakter (A.3 — Skor 50,30)</h3>
+                            <p class="text-xs text-slate-500">Instrumen Baru 2026 • Pemetaan kekuatan & area pengembangan</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800">Kategori: Kurang</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                        <div class="md:col-span-7 relative h-[320px]">
+                            <canvas id="chartRadarKarakter"></canvas>
+                        </div>
+                        <div class="md:col-span-5 space-y-3">
+                            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950">
+                                <strong class="block text-emerald-800 mb-1">Dimensi Sudah BAIK:</strong>
+                                • A.3.7 Keimanan & Ketakwaan (<strong>52,61</strong>)<br>
+                                • A.3.9 Kreativitas (<strong>51,02</strong>)<br>
+                                <span class="text-slate-600 mt-1 block">Kolaborasi (52,44) berpredikat Sedang.</span>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-950">
+                                <strong class="block text-rose-800 mb-1">Penarik Skor Turun (Otonomi & Kesehatan):</strong>
+                                Rendahnya skor bukan pada adab/agama, melainkan pada dimensi otonomi berpikir: <strong>Penalaran Kritis (47,78)</strong>, <strong>Kemandirian (49,21)</strong>, serta <strong>Kesehatan (48,22)</strong>.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bar Chart D.19 Tujuh Kebiasaan -->
+                <div class="bento-card p-5 sm:p-6 lg:col-span-5">
+                    <div class="flex items-center justify-between mb-1">
+                        <h3 class="text-base font-bold text-slate-900">D.19 Tujuh Kebiasaan Anak Hebat</h3>
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-800">Rerata: 4,91</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-4">Skala 0–10 • D.19.6 Bermasyarakat masuk Peringkat Atas 1–20% Kota</p>
+                    <div class="relative w-full h-[300px]">
+                        <canvas id="chartKebiasaan"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 3: PEMBELAJARAN, IKLIM, ANGGARAN & FASILITAS (D & E)  -->
+        <!-- ========================================================= -->
+        <section id="tab-iklim" class="tab-panel hidden space-y-6">
+            <h2 class="print-section-title hidden text-lg font-bold text-slate-800 border-b-2 border-emerald-600 pb-1 mb-4">3. Pembelajaran, Iklim Sekolah, Anggaran & Fasilitas</h2>
+
+            <!-- Row 1: Kualitas Pembelajaran & Kepemimpinan + Iklim Keamanan & Kebinekaan -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bento-card p-5 sm:p-6">
+                    <h3 class="text-base font-bold text-slate-900 mb-1">Kualitas Pembelajaran (D.1) & Kepemimpinan (D.3)</h3>
+                    <p class="text-xs text-slate-500 mb-4">Metode Pembelajaran (+6,68) & Dukungan Refleksi (+8,29) menguat, namun Asesmen Holistik & Kurikulum masih rendah</p>
+                    <div class="relative w-full h-[340px]">
+                        <canvas id="chartPembelajaran"></canvas>
+                    </div>
+                </div>
+
+                <div class="bento-card p-5 sm:p-6">
+                    <h3 class="text-base font-bold text-slate-900 mb-1">Iklim Keamanan (D.4) & Kebinekaan (D.8)</h3>
+                    <p class="text-xs text-slate-500 mb-4">Keamanan fisik & seksual 100% sempurna; perhatian pada Wellbeing Murid (-7,16) & Toleransi Budaya (50,82)</p>
+                    <div class="relative w-full h-[340px]">
+                        <canvas id="chartIklim"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 2: Anggaran (E.2 & E.3) + Indeks Fasilitas (E.7) + Data Tidak Tersedia -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Ketimpangan Anggaran & Tata Kelola -->
+                <div class="bento-card p-5 sm:p-6 lg:col-span-5 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900 mb-1">Tata Kelola Anggaran & Rombel (E.2, E.3, E.8)</h3>
+                        <p class="text-xs text-slate-500 mb-4">Temuan kritis: Alokasi peningkatan mutu GTK masih 0%</p>
+
+                        <div class="space-y-4">
+                            <!-- E.2.2 vs E.2.1 Highlight -->
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <span class="text-slate-700">E.2.2 Belanja Nonpersonil Mutu Pembelajaran</span>
+                                    <span class="text-emerald-700">100% (Baik)</span>
+                                </div>
+                                <div class="w-full bg-slate-100 rounded-full h-2.5">
+                                    <div class="bg-emerald-500 h-2.5 rounded-full" style="width: 100%"></div>
+                                </div>
+                            </div>
+
+                            <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
+                                <div class="flex justify-between text-xs font-bold mb-1">
+                                    <span class="text-rose-900">E.2.1 Belanja Peningkatan Mutu GTK</span>
+                                    <span class="text-rose-700">0% (Kurang)</span>
+                                </div>
+                                <div class="w-full bg-rose-200/60 rounded-full h-2.5 mb-1.5">
+                                    <div class="bg-rose-500 h-2.5 rounded-full" style="width: 2%"></div>
+                                </div>
+                                <p class="text-[11px] text-rose-800">Wajib dianggarkan di ARKAS 2027 (IHT/Workshop/Narasumber Guru).</p>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <span class="text-slate-700">E.3.1 Proporsi Belanja BOS Daring (SIPLah)</span>
+                                    <span class="text-teal-700">85,12% (Baik)</span>
+                                </div>
+                                <div class="w-full bg-slate-100 rounded-full h-2.5">
+                                    <div class="bg-teal-500 h-2.5 rounded-full" style="width: 85.12%"></div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3 pt-2">
+                                <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 text-center">
+                                    <span class="block text-[11px] text-slate-600 font-medium">E.3.2 Pelaporan SDS</span>
+                                    <span class="text-xl font-extrabold text-emerald-700">100%</span>
+                                </div>
+                                <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 text-center">
+                                    <span class="block text-[11px] text-slate-600 font-medium">E.8 Kesesuaian Rombel</span>
+                                    <span class="text-xl font-extrabold text-emerald-700">100%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Indeks Fasilitas E.7 -->
+                <div class="bento-card p-5 sm:p-6 lg:col-span-4">
+                    <div class="flex items-center justify-between mb-1">
+                        <h3 class="text-base font-bold text-slate-900">Indeks Fasilitas (E.7)</h3>
+                        <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">Rerata: 51,94</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-4">Kelayakan & kelengkapan ruang menjadi fokus pembenahan</p>
+                    <div class="relative w-full h-[260px]">
+                        <canvas id="chartFasilitas"></canvas>
+                    </div>
+                </div>
+
+                <!-- Catatan Data Tidak Tersedia -->
+                <div class="bento-card p-5 sm:p-6 lg:col-span-3 bg-slate-50/70 flex flex-col justify-between">
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 text-xs font-bold mb-3">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                            Audit Data 2027
+                        </div>
+                        <h3 class="text-sm font-bold text-slate-900 mb-2">Indikator Belum Tersedia</h3>
+                        <p class="text-xs text-slate-600 mb-4">Tercatat kosong karena pengisian instrumen survei/Dapodik belum tuntas. Wajib dipastikan 100% terisi pada siklus 2027:</p>
+                        <ul class="space-y-2 text-xs font-medium text-slate-700">
+                            <li class="flex items-center gap-2 bg-white p-2 rounded-lg border border-slate-200">
+                                <span class="w-2 h-2 rounded-full bg-slate-400"></span> C.3 Pengalaman Pelatihan PTK
+                            </li>
+                            <li class="flex items-center gap-2 bg-white p-2 rounded-lg border border-slate-200">
+                                <span class="w-2 h-2 rounded-full bg-slate-400"></span> C.4 Kompetensi Pendidik
+                            </li>
+                            <li class="flex items-center gap-2 bg-white p-2 rounded-lg border border-slate-200">
+                                <span class="w-2 h-2 rounded-full bg-slate-400"></span> D.18 Kesiapsiagaan Bencana
+                            </li>
+                            <li class="flex items-center gap-2 bg-white p-2 rounded-lg border border-slate-200">
+                                <span class="w-2 h-2 rounded-full bg-slate-400"></span> E.6 Ketersediaan Buku
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 4: PETA AKAR MASALAH PBD & MATRIKS USULAN ARKAS       -->
+        <!-- ========================================================= -->
+        <section id="tab-pbd" class="tab-panel hidden space-y-6">
+            <h2 class="print-section-title hidden text-lg font-bold text-slate-800 border-b-2 border-emerald-600 pb-1 mb-4">4. Peta Akar Masalah PBD & Matriks Usulan Belanja ARKAS</h2>
+
+            <!-- Diagram Visual Simpul Akar Masalah PBD -->
+            <div class="bento-card p-5 sm:p-6">
+                <div class="text-center max-w-2xl mx-auto mb-6">
+                    <span class="text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-3 py-1 rounded-full">Sintesis Lembar Rekomendasi Prioritas</span>
+                    <h3 class="text-lg font-bold text-slate-900 mt-2">Peta Simpul Akar Masalah PBD 2026</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">Subindikator <strong>D.3.2 Pengelolaan Kurikulum Satuan Pendidikan</strong> muncul sebagai simpul utama yang memengaruhi keempat indikator prioritas Kemendikdasmen secara bersamaan.</p>
+                </div>
+
+                <!-- Central Node -->
+                <div class="flex flex-col items-center">
+                    <div class="w-full max-w-lg rounded-2xl bg-gradient-to-r from-rose-600 to-rose-500 text-white p-4 sm:p-5 text-center shadow-md border-2 border-rose-200">
+                        <span class="text-[11px] uppercase tracking-widest font-semibold text-rose-100">Simpul Akar Masalah Sentral</span>
+                        <h4 class="text-base sm:text-lg font-bold mt-0.5">D.3.2 Pengelolaan Kurikulum Satuan Pendidikan</h4>
+                        <div class="mt-2 inline-flex items-center gap-2 bg-white/20 px-3 py-1 rounded-full text-xs font-semibold">
+                            Skor: 48,13 (Kategori Kurang) • Naik +4,66 dari 2025
+                        </div>
+                    </div>
+
+                    <!-- Connector Lines (Desktop) -->
+                    <div class="hidden lg:flex flex-col items-center w-full max-w-5xl">
+                        <div class="w-0.5 h-6 bg-slate-300"></div>
+                        <div class="w-3/4 h-0.5 bg-slate-300"></div>
+                        <div class="w-3/4 flex justify-between">
+                            <div class="w-0.5 h-6 bg-slate-300"></div>
+                            <div class="w-0.5 h-6 bg-slate-300"></div>
+                            <div class="w-0.5 h-6 bg-slate-300"></div>
+                            <div class="w-0.5 h-6 bg-slate-300"></div>
+                        </div>
+                    </div>
+
+                    <!-- 4 Priority Indicator Cards -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full mt-4 lg:mt-0">
+                        <!-- Priority 1: A.3 Karakter -->
+                        <div class="rounded-xl border border-rose-200 bg-rose-50/40 p-4 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs font-bold text-rose-700">Prioritas 1</span>
+                                    <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800">50,30 • Kurang</span>
+                                </div>
+                                <h5 class="font-bold text-slate-900 text-sm mb-2">A.3 Karakter</h5>
+                                <div class="text-xs text-slate-600 space-y-1">
+                                    <p><strong class="text-slate-800">Akar L1:</strong> A.3.10 Penalaran Kritis (47,78)</p>
+                                    <p><strong class="text-slate-800">Akar L2:</strong> D.3.2 Pengelolaan Kurikulum</p>
+                                </div>
+                            </div>
+                            <div class="mt-3 pt-2 border-t border-rose-200/60 text-[11px] text-slate-500">
+                                Terkait: D.19.5 Gemar Belajar (4,31) & A.3.13 Kesehatan (48,22)
+                            </div>
+                        </div>
+
+                        <!-- Priority 2: A.2 Numerasi -->
+                        <div class="rounded-xl border border-amber-200 bg-amber-50/40 p-4 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs font-bold text-amber-700">Prioritas 2</span>
+                                    <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">68,42% • Sedang</span>
+                                </div>
+                                <h5 class="font-bold text-slate-900 text-sm mb-2">A.2 Kemampuan Numerasi</h5>
+                                <div class="text-xs text-slate-600 space-y-1">
+                                    <p><strong class="text-slate-800">Akar L1:</strong> A.2.1 Domain Bilangan (61,59)</p>
+                                    <p><strong class="text-slate-800">Akar L2:</strong> D.3.2 Pengelolaan Kurikulum</p>
+                                </div>
+                            </div>
+                            <div class="mt-3 pt-2 border-t border-amber-200/60 text-[11px] text-slate-500">
+                                Terkait: A.2.6 Level Menerapkan/L2 (63,85) & A.2.4 Data (65,41)
+                            </div>
+                        </div>
+
+                        <!-- Priority 3: D.1 Kualitas Pembelajaran -->
+                        <div class="rounded-xl border border-emerald-200 bg-emerald-50/40 p-4 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs font-bold text-emerald-700">Prioritas 3</span>
+                                    <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">59,02 • Baik</span>
+                                </div>
+                                <h5 class="font-bold text-slate-900 text-sm mb-2">D.1 Kualitas Pembelajaran</h5>
+                                <div class="text-xs text-slate-600 space-y-1">
+                                    <p><strong class="text-slate-800">Akar L1:</strong> D.1.6 Asesmen Holistik (49,64)</p>
+                                    <p><strong class="text-slate-800">Akar L2:</strong> D.3.2 Pengelolaan Kurikulum</p>
+                                </div>
+                            </div>
+                            <div class="mt-3 pt-2 border-t border-emerald-200/60 text-[11px] text-slate-500">
+                                Terkait: D.1.2 Dukungan Psikologis (53,49) & D.4.1 Wellbeing Murid
+                            </div>
+                        </div>
+
+                        <!-- Priority 4: D.8 Iklim Kebinekaan -->
+                        <div class="rounded-xl border border-teal-200 bg-teal-50/40 p-4 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs font-bold text-teal-700">Prioritas 4</span>
+                                    <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">65,75 • Baik</span>
+                                </div>
+                                <h5 class="font-bold text-slate-900 text-sm mb-2">D.8 Iklim Kebinekaan</h5>
+                                <div class="text-xs text-slate-600 space-y-1">
+                                    <p><strong class="text-slate-800">Akar L1:</strong> D.8.1 Toleransi Budaya (50,82)</p>
+                                    <p><strong class="text-slate-800">Akar L2:</strong> D.3.2 Pengelolaan Kurikulum</p>
+                                </div>
+                            </div>
+                            <div class="mt-3 pt-2 border-t border-teal-200/60 text-[11px] text-slate-500">
+                                Terkait: A.3.11 Kewargaan (50,85) & E.5.6 Kebijakan Toleransi
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filterable Matriks Usulan Prioritas Belanja RKAS/ARKAS -->
+            <div class="bento-card p-5 sm:p-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900">Matriks Usulan Prioritas Belanja RKAS / ARKAS 2027</h3>
+                        <p class="text-xs text-slate-500">Diselaraskan dengan kode kegiatan BOS Reguler dan temuan E.2.1 (Belanja Mutu GTK 0%)</p>
+                    </div>
+                    <!-- Filter Buttons -->
+                    <div class="flex flex-wrap gap-1.5 no-print" id="arkasFilters">
+                        <button data-filter="all" class="filter-btn active px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white cursor-pointer">Semua</button>
+                        <button data-filter="gtk" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Mutu GTK & Kurikulum</button>
+                        <button data-filter="media" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Media & Buku</button>
+                        <button data-filter="uks" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">UKS, Olahraga & Sanitasi</button>
+                        <button data-filter="ruang" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Ruang & TIK</button>
+                        <button data-filter="parenting" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Parenting & Ekskul</button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-y border-slate-200 text-xs font-bold text-slate-600 uppercase tracking-wider">
+                                <th class="py-3 px-4 w-44">Kategori</th>
+                                <th class="py-3 px-4 w-48">Indikator Disasar</th>
+                                <th class="py-3 px-4">Usulan Belanja Barang / Jasa</th>
+                                <th class="py-3 px-4 w-64">Padanan Kegiatan BOS Reguler ARKAS</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-xs sm:text-sm" id="arkasTableBody">
+                            <!-- Row 1: GTK -->
+                            <tr data-category="gtk" class="arkas-row hover:bg-slate-50/80 transition-colors">
+                                <td class="py-3.5 px-4 align-top">
+                                    <span class="inline-flex px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-100 text-emerald-800">Mutu GTK & Kurikulum</span>
+                                </td>
+                                <td class="py-3.5 px-4 align-top text-slate-600 font-medium">
+                                    E.2.1 (0%), D.3.2 (48,13), D.1.6 (49,64), A.2.1 (61,59), A.3.10 (47,78)
+                                </td>
+                                <td class="py-3.5 px-4 align-top text-slate-700">
+                                    Honorarium narasumber IHT/Workshop guru (numerasi kontekstual, asesmen holistik, penalaran kritis, moderasi budaya) serta operasional Kombel & reviu KSP.
+                                </td>
+                                <td class="py-3.5 px-4 align-top text-teal-800 font-medium">
+                                    • Peningkatan Kompetensi Guru (Numerasi, Asesmen, Kurikulum)<br>
+                                    • Penyusunan Kurikulum & Silabus
+                                </td>
+                            </tr>
+                            <!-- Row 2: Media -->
+                            <tr data-category="media" class="arkas-row hover:bg-slate-50/80 transition-colors">
+                                <td class="py-3.5 px-4 align-top">
+                                    <span class="inline-flex px-2.5 py-1 rounded-lg text-xs font-semibold bg-teal-100 text-teal-800">Media & Buku</span>
+                                </td>
+                                <td class="py-3.5 px-4 align-top text-slate-600 font-medium">
+                                    A.2 Numerasi, A.3 Karakter, E.6 Ketersediaan Buku
+                                </td>
+                                <td class="py-3.5 px-4 align-top text-slate-700">
+                                    Kit alat peraga numerasi kontekstual (bilangan & data), buku pengayaan/nonteks (penalaran kritis, kebinekaan, kesehatan remaja), serta bahan praktik remedial & proyek murid.
+                                </td>
+                                <td class="py-3.5 px-4 align-top text-teal-800 font-medium">
+                                    • Penyediaan/Pembuatan Media Pembelajaran<br>
+                                    • Pengadaan Buku Nonteks & Pengayaan<br>
+                                    • Penyelenggaraan Remedial/Pengayaan
+                                </td>
+                            </tr>
+                            <!-- Row 3: UKS -->
+                            <tr data-category="uks" class="arkas-row hover:bg-slate-50/80 transition-colors">
+                                <td class="py-3.5 px-4 align-top">
+                                    <span class="inline-flex px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-100 text-amber-800">UKS, Olahraga & Sanitasi</span>
+                                </td>
+                                <td class="py-3.5 px-4 align-top text-slate-600 font-medium">
+                                    A.3.13 Kesehatan (48,22), D.19.3 Olahraga (4,92), E.7.2 Sanitasi (50,00)
+                                </td>
+                                <td class="py-3.5 px-4 align-top text-slate-700">
+                                    Isi ulang P3K, alat ukur kesehatan dasar (timbangan, pengukur tinggi, termometer), peralatan olahraga/senam, serta perbaikan ringan kran air, wastafel, dan toilet.
+                                </td>
+                                <td class="py-3.5 px-4 align-top text-teal-800 font-medium">
+                                    • Pengembangan Sekolah Sehat & UKS<br>
+                                    • Pemeliharaan Ringan Sanitasi Sekolah
+                                </td>
+                            </tr>
+                            <!-- Row 4: Ruang -->
+                            <tr data-category="ruang" class="arkas-row hover:bg-slate-50/80 transition-colors">
+                                <td class="py-3.5 px-4 align-top">
+                                    <span class="inline-flex px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-200 text-slate-800">Ruang & TIK</span>
+                                </td>
+                                <td class="py-3.5 px-4 align-top text-slate-600 font-medium">
+                                    E.7.6 Kelayakan (22,22), E.7.5 Kelengkapan (33,33), E.7.4 TIK (66,67)
+                                </td>
+                                <td class="py-3.5 px-4 align-top text-slate-700">
+                                    Melengkapi sarana standar minimal ruang kelas/perpustakaan (rak buku, meja/kursi, pencahayaan) serta perawatan laptop ujian, proyektor, dan kestabilan Wi-Fi.
+                                </td>
+                                <td class="py-3.5 px-4 align-top text-teal-800 font-medium">
+                                    • Pemeliharaan Sarpras & Ruang Kelas<br>
+                                    • Pemeliharaan/Pengadaan Perangkat TIK
+                                </td>
+                            </tr>
+                            <!-- Row 5: Parenting -->
+                            <tr data-category="parenting" class="arkas-row hover:bg-slate-50/80 transition-colors">
+                                <td class="py-3.5 px-4 align-top">
+                                    <span class="inline-flex px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-100 text-rose-800">Parenting & Ekskul</span>
+                                </td>
+                                <td class="py-3.5 px-4 align-top text-slate-600 font-medium">
+                                    E.1 Partisipasi (54,50), A.3.12 Kemandirian (49,21), D.19 (4,91)
+                                </td>
+                                <td class="py-3.5 px-4 align-top text-slate-700">
+                                    Kegiatan <em>parenting</em> / pertemuan wali murid untuk sinkronisasi pemantauan 7 Kebiasaan Anak Indonesia Hebat, serta dukungan perlengkapan ekstrakurikuler & kepramukaan.
+                                </td>
+                                <td class="py-3.5 px-4 align-top text-teal-800 font-medium">
+                                    • Pelibatan Orang Tua/Wali di Pembelajaran<br>
+                                    • Pelaksanaan Kegiatan Ekstrakurikuler
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-8 pt-4 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-slate-500">
+            <span>Dashboard Analisis Rapor Pendidikan 2026 • SMPIT Sabilul Haq Kota Solok (NPSN: 70051071)</span>
+            <span>Sumber Data: Platform Rapor Pendidikan Kemendikdasmen (Pembaruan 1 Nov 2026)</span>
+        </footer>
+    </div>
+
+    <!-- JavaScript Logic & Chart.js Initialization -->
+    <script>
+        // Global Chart.js Defaults
+        Chart.defaults.font.family = "'Inter', sans-serif";
+        Chart.defaults.color = '#475569';
+
+        // Store chart instances for smooth resizing on tab switch
+        const chartInstances = {};
+
+        // ---------------------------------------------------------
+        // 1. TAB NAVIGATION LOGIC
+        // ---------------------------------------------------------
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const tabPanels = document.querySelectorAll('.tab-panel');
+
+        tabButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetId = btn.getAttribute('data-tab');
+
+                // Update button states
+                tabButtons.forEach(b => {
+                    b.classList.remove('active', 'bg-white', 'text-slate-900', 'shadow-sm', 'font-semibold');
+                    b.classList.add('text-slate-200', 'hover:bg-white/10', 'font-medium');
+                });
+                btn.classList.add('active', 'bg-white', 'text-slate-900', 'shadow-sm', 'font-semibold');
+                btn.classList.remove('text-slate-200', 'hover:bg-white/10', 'font-medium');
+
+                // Show target panel
+                tabPanels.forEach(panel => {
+                    if (panel.id === targetId) {
+                        panel.classList.remove('hidden');
+                    } else {
+                        panel.classList.add('hidden');
+                    }
+                });
+
+                // Resize charts inside the newly visible tab
+                setTimeout(() => {
+                    Object.values(chartInstances).forEach(chart => {
+                        if (chart) chart.resize();
+                    });
+                }, 50);
+            });
+        });
+
+        // ---------------------------------------------------------
+        // 2. PRINT / PDF HANDLER
+        // ---------------------------------------------------------
+        function handlePrint() {
+            // Ensure all charts are properly sized before printing
+            Object.values(chartInstances).forEach(chart => {
+                if (chart) chart.resize();
+            });
+            setTimeout(() => {
+                window.print();
+            }, 150);
+        }
+
+        // ---------------------------------------------------------
+        // 3. CHART INITIALIZATIONS
+        // ---------------------------------------------------------
+        function initCharts() {
+            // --- CHART 1: Tren 12 Indikator Utama (2025 vs 2026) ---
+            const ctxTren = document.getElementById('chartTrenUtama').getContext('2d');
+            chartInstances.tren = new Chart(ctxTren, {
+                type: 'bar',
+                data: {
+                    labels: [
+                        'A.1 Literasi (Rerata)',
+                        'A.2 Numerasi (Rerata)',
+                        'A.3 Karakter*',
+                        'D.1 Kualitas Pembelajaran*',
+                        'D.2 Refleksi Guru',
+                        'D.3 Kepemimpinan Instruksional',
+                        'D.4 Iklim Keamanan',
+                        'D.6 Kesetaraan Gender',
+                        'D.8 Iklim Kebinekaan',
+                        'D.10 Iklim Inklusivitas',
+                        'E.1 Partisipasi Warga',
+                        'E.5 Program & Kebijakan'
+                    ],
+                    datasets: [
+                        {
+                            label: 'Tahun 2026',
+                            data: [90.00, 66.70, 50.30, 59.02, 57.17, 53.20, 73.60, 46.31, 65.75, 59.52, 54.50, 58.34],
+                            backgroundColor: '#059669',
+                            borderRadius: 4,
+                            barPercentage: 0.8,
+                            categoryPercentage: 0.78
+                        },
+                        {
+                            label: 'Tahun 2025',
+                            data: [90.39, 78.39, 60.04, 59.74, 59.66, 48.04, 71.60, 45.77, 61.61, 62.44, 62.27, 57.72],
+                            backgroundColor: '#cbd5e1',
+                            borderRadius: 4,
+                            barPercentage: 0.8,
+                            categoryPercentage: 0.78
+                        }
+                    ]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            align: 'end',
+                            labels: { usePointStyle: true, boxWidth: 8 }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                afterLabel: function(context) {
+                                    if (context.label.includes('*')) {
+                                        return 'Catatan: Instrumen 2026 berbeda dengan 2025';
+                                    }
+                                    return '';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            min: 0,
+                            max: 100,
+                            grid: { color: '#f1f5f9' }
+                        },
+                        y: {
+                            grid: { display: false },
+                            ticks: { font: { size: 11, weight: '500' } }
+                        }
+                    }
+                }
+            });
+
+            // --- CHART 2: Stacked Bar 100% Proporsi Kompetensi ---
+            const ctxProporsi = document.getElementById('chartProporsi').getContext('2d');
+            chartInstances.proporsi = new Chart(ctxProporsi, {
+                type: 'bar',
+                data: {
+                    labels: ['Literasi 2025', 'Literasi 2026', 'Numerasi 2025', 'Numerasi 2026'],
+                    datasets: [
+                        {
+                            label: 'Di Atas Min.',
+                            data: [82.05, 68.42, 92.50, 47.37],
+                            backgroundColor: '#059669'
+                        },
+                        {
+                            label: 'Mencapai Min.',
+                            data: [17.95, 31.58, 5.00, 21.05],
+                            backgroundColor: '#34d399'
+                        },
+                        {
+                            label: 'Di Bawah Min.',
+                            data: [0, 0, 2.50, 21.05],
+                            backgroundColor: '#f59e0b'
+                        },
+                        {
+                            label: 'Jauh di Bawah',
+                            data: [0, 0, 0, 10.53],
+                            backgroundColor: '#f43f5e'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8, font: { size: 11 } } },
+                        tooltip: {
+                            callbacks: {
+                                label: ctx => `${ctx.dataset.label}: ${ctx.raw}%`
+                            }
+                        }
+                    },
+                    scales: {
+                        x: { stacked: true, grid: { display: false } },
+                        y: { stacked: true, max: 100, ticks: { callback: val => val + '%' }, grid: { color: '#f1f5f9' } }
+                    }
+                }
+            });
+
+            // --- CHART 3: Sub-Indikator (Dynamic Toggle) ---
+            const ctxSub = document.getElementById('chartSubIndikator').getContext('2d');
+            chartInstances.subIndikator = new Chart(ctxSub, {
+                type: 'bar',
+                data: getSubChartData('domain'),
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top', align: 'end', labels: { usePointStyle: true, boxWidth: 8 } }
+                    },
+                    scales: {
+                        x: { grid: { display: false } },
+                        y: { min: 40, max: 100, grid: { color: '#f1f5f9' } }
+                    }
+                }
+            });
+
+            // --- CHART 4: Radar 8 Dimensi Karakter (A.3) ---
+            const ctxRadar = document.getElementById('chartRadarKarakter').getContext('2d');
+            chartInstances.radar = new Chart(ctxRadar, {
+                type: 'radar',
+                data: {
+                    labels: [
+                        'Keimanan & Takwa (Baik)',
+                        'Kolaborasi (Sedang)',
+                        'Kreativitas (Baik)',
+                        'Kewargaan (Kurang)',
+                        'Komunikasi (Kurang)',
+                        'Kemandirian (Kurang)',
+                        'Kesehatan (Kurang)',
+                        'Penalaran Kritis (Kurang)'
+                    ],
+                    datasets: [{
+                        label: 'Skor 2026',
+                        data: [52.61, 52.44, 51.02, 50.85, 50.23, 49.21, 48.22, 47.78],
+                        backgroundColor: 'rgba(13, 148, 136, 0.2)',
+                        borderColor: '#0d9488',
+                        pointBackgroundColor: ['#059669', '#f59e0b', '#059669', '#f43f5e', '#f43f5e', '#f43f5e', '#f43f5e', '#f43f5e'],
+                        pointRadius: 5,
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        r: {
+                            min: 44,
+                            max: 55,
+                            ticks: { stepSize: 2, font: { size: 10 } },
+                            pointLabels: { font: { size: 10, weight: '600' }, color: '#334155' }
+                        }
+                    }
+                }
+            });
+
+            // --- CHART 5: D.19 Tujuh Kebiasaan Anak Indonesia Hebat ---
+            const ctxKebiasaan = document.getElementById('chartKebiasaan').getContext('2d');
+            chartInstances.kebiasaan = new Chart(ctxKebiasaan, {
+                type: 'bar',
+                data: {
+                    labels: [
+                        'D.19.6 Bermasyarakat',
+                        'D.19.7 Tidur Cepat',
+                        'D.19.4 Makan Bergizi',
+                        'D.19.2 Beribadah',
+                        'D.19.1 Bangun Pagi',
+                        'D.19.3 Berolahraga',
+                        'D.19.5 Gemar Belajar'
+                    ],
+                    datasets: [{
+                        label: 'Skor (0-10)',
+                        data: [5.28, 5.03, 4.98, 4.93, 4.92, 4.92, 4.31],
+                        backgroundColor: ['#f59e0b', '#f59e0b', '#fb7185', '#fb7185', '#fb7185', '#fb7185', '#e11d48'],
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { min: 0, max: 10, grid: { color: '#f1f5f9' } },
+                        y: { grid: { display: false }, ticks: { font: { size: 11, weight: '500' } } }
+                    }
+                }
+            });
+
+            // --- CHART 6: Kualitas Pembelajaran (D.1) & Kepemimpinan (D.3) ---
+            const ctxPemb = document.getElementById('chartPembelajaran').getContext('2d');
+            chartInstances.pembelajaran = new Chart(ctxPemb, {
+                type: 'bar',
+                data: {
+                    labels: [
+                        'D.1.4 Relevansi Materi',
+                        'D.1.3 Metode Pembelajaran',
+                        'D.1.5 Bahasa Daerah',
+                        'D.3.3 Dukungan Refleksi',
+                        'D.1.1 Manajemen Kelas',
+                        'D.1.2 Dukungan Psikologis',
+                        'D.3.1 Visi-Misi Sekolah',
+                        'D.1.6 Asesmen Holistik',
+                        'D.3.2 Pengelolaan Kurikulum'
+                    ],
+                    datasets: [{
+                        label: 'Skor 2026',
+                        data: [69.46, 62.09, 61.98, 58.27, 55.50, 53.49, 53.21, 49.64, 48.13],
+                        backgroundColor: [
+                            '#059669', '#059669', '#059669', '#059669',
+                            '#f59e0b', '#f59e0b', '#f59e0b', '#f59e0b',
+                            '#f43f5e'
+                        ],
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { min: 0, max: 100, grid: { color: '#f1f5f9' } },
+                        y: { grid: { display: false }, ticks: { font: { size: 11, weight: '500' } } }
+                    }
+                }
+            });
+
+            // --- CHART 7: Iklim Keamanan (D.4) & Kebinekaan (D.8) ---
+            const ctxIklim = document.getElementById('chartIklim').getContext('2d');
+            chartInstances.iklim = new Chart(ctxIklim, {
+                type: 'bar',
+                data: {
+                    labels: [
+                        'D.4.6 Aman Hukuman Fisik',
+                        'D.4.8 Aman Kekerasan Seksual',
+                        'D.4.4 Aman Perundungan',
+                        'Aman Narkoba/Rokok',
+                        'D.4.3 Pemahaman Perundungan',
+                        'D.8.2 Komitmen Kebangsaan',
+                        'Toleransi & Kesetaraan Murid',
+                        'D.4.2 Wellbeing Guru',
+                        'D.4.1 Wellbeing Murid',
+                        'D.8.1 Toleransi Agama/Budaya'
+                    ],
+                    datasets: [{
+                        label: 'Skor / % 2026',
+                        data: [100, 100, 90, 90, 87.79, 80.54, 65.91, 65.10, 59.34, 50.82],
+                        backgroundColor: [
+                            '#059669', '#059669', '#059669', '#059669', '#0d9488',
+                            '#0d9488', '#14b8a6', '#14b8a6', '#f59e0b', '#f59e0b'
+                        ],
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { min: 0, max: 100, grid: { color: '#f1f5f9' } },
+                        y: { grid: { display: false }, ticks: { font: { size: 11, weight: '500' } } }
+                    }
+                }
+            });
+
+            // --- CHART 8: Indeks Fasilitas (E.7) ---
+            const ctxFasilitas = document.getElementById('chartFasilitas').getContext('2d');
+            chartInstances.fasilitas = new Chart(ctxFasilitas, {
+                type: 'bar',
+                data: {
+                    labels: ['E.7.1 Ruang Umum', 'E.7.4 TIK', 'E.7.2 Sanitasi', 'E.7.5 Kelengkapan', 'E.7.6 Kelayakan'],
+                    datasets: [{
+                        label: 'Indeks 2026',
+                        data: [87.50, 66.67, 50.00, 33.33, 22.22],
+                        backgroundColor: ['#059669', '#0d9488', '#f59e0b', '#fb7185', '#e11d48'],
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+                        y: { min: 0, max: 100, grid: { color: '#f1f5f9' } }
+                    }
+                }
+            });
+        }
+
+        // ---------------------------------------------------------
+        // 4. TOGGLE LOGIC FOR SUB-INDIKATOR CHART (TAB 2)
+        // ---------------------------------------------------------
+        function getSubChartData(mode) {
+            if (mode === 'domain') {
+                return {
+                    labels: ['A.2.1 Bilangan', 'A.2.2 Aljabar', 'A.2.3 Geometri', 'A.2.4 Data & Ketidakpastian'],
+                    datasets: [
+                        { label: '2026', data: [61.59, 69.00, 70.77, 65.41], backgroundColor: '#0d9488', borderRadius: 6 },
+                        { label: '2025', data: [77.72, 75.02, 80.12, 77.79], backgroundColor: '#cbd5e1', borderRadius: 6 }
+                    ]
+                };
+            } else if (mode === 'kognitif') {
+                return {
+                    labels: ['A.2.5 Mengetahui (L1)', 'A.2.6 Menerapkan (L2)', 'A.2.7 Menalar (L3)'],
+                    datasets: [
+                        { label: '2026', data: [76.37, 63.85, 64.08], backgroundColor: '#059669', borderRadius: 6 },
+                        { label: '2025', data: [77.67, 79.15, 74.75], backgroundColor: '#cbd5e1', borderRadius: 6 }
+                    ]
+                };
+            } else {
+                return {
+                    labels: ['A.1.1 Teks Info', 'A.1.2 Teks Sastra', 'A.1.3 L1 Temukan', 'A.1.4 L2 Interpretasi', 'A.1.5 L3 Evaluasi'],
+                    datasets: [
+                        { label: '2026', data: [86.18, 89.69, 87.03, 87.27, 91.33], backgroundColor: '#10b981', borderRadius: 6 },
+                        { label: '2025', data: [87.46, 91.27, 90.17, 88.84, 88.08], backgroundColor: '#cbd5e1', borderRadius: 6 }
+                    ]
+                };
+            }
+        }
+
+        function switchSubChart(mode) {
+            // Update toggle buttons
+            document.querySelectorAll('.sub-toggle-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-emerald-700', 'shadow-sm', 'font-semibold');
+                btn.classList.add('text-slate-600', 'font-medium');
+            });
+            const activeBtn = document.getElementById('btn-sub-' + mode);
+            activeBtn.classList.add('bg-white', 'text-emerald-700', 'shadow-sm', 'font-semibold');
+            activeBtn.classList.remove('text-slate-600', 'font-medium');
+
+            // Update chart data
+            const chart = chartInstances.subIndikator;
+            chart.data = getSubChartData(mode);
+            chart.update();
+
+            // Update descriptions
+            const descEl = document.getElementById('subIndikatorDesc');
+            const insightEl = document.getElementById('subIndikatorInsight');
+
+            if (mode === 'domain') {
+                descEl.textContent = 'Perbandingan Domain Konten Numerasi (A.2.1 – A.2.4)';
+                insightEl.innerHTML = '<strong>Insight Domain:</strong> Penurunan terdalam terjadi pada <strong>A.2.1 Bilangan (-16,13 poin)</strong> dan <strong>A.2.4 Data & Ketidakpastian (-12,38 poin)</strong>.';
+            } else if (mode === 'kognitif') {
+                descEl.textContent = 'Perbandingan Level Kognitif Numerasi (L1 – L3)';
+                insightEl.innerHTML = '<strong>Insight Kognitif:</strong> Murid sangat kuat di level dasar <strong>Mengetahui/L1 (76,37)</strong>, namun kesulitan di <strong>Menerapkan/L2 (-15,30)</strong> dan <strong>Menalar/L3 (-10,67)</strong>.';
+            } else {
+                descEl.textContent = 'Perbandingan Sub-Indikator Literasi (A.1.1 – A.1.5)';
+                insightEl.innerHTML = '<strong>Insight Literasi:</strong> Kemampuan berpikir tingkat tinggi <strong>A.1.5 Evaluasi & Refleksi (L3) justru NAIK +3,25 poin</strong> menjadi 91,33!';
+            }
+        }
+
+        // ---------------------------------------------------------
+        // 5. FILTER LOGIC FOR ARKAS MATRIX (TAB 4)
+        // ---------------------------------------------------------
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const arkasRows = document.querySelectorAll('.arkas-row');
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filterVal = btn.getAttribute('data-filter');
+
+                filterButtons.forEach(b => {
+                    b.classList.remove('active', 'bg-emerald-600', 'text-white', 'font-semibold');
+                    b.classList.add('bg-slate-100', 'text-slate-700', 'font-medium');
+                });
+                btn.classList.add('active', 'bg-emerald-600', 'text-white', 'font-semibold');
+                btn.classList.remove('bg-slate-100', 'text-slate-700', 'font-medium');
+
+                arkasRows.forEach(row => {
+                    if (filterVal === 'all' || row.getAttribute('data-category') === filterVal) {
+                        row.classList.remove('hidden');
+                    } else {
+                        row.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // Initialize all charts when window loads
+        window.addEventListener('load', initCharts);
+    </script>
+</body>
+</html>
